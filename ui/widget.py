@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QLabel, QHBoxLayout, QPushButton, QMenu, QSystemTrayIcon, QApplication
 from PyQt6.QtCore import Qt, QTimer, QPoint
 from PyQt6.QtGui import QAction, QCursor, QIcon
@@ -7,7 +8,14 @@ from PyQt6.QtGui import QAction, QCursor, QIcon
 from event_manager import EventManager
 from ui.add_dialog import AddEventDialog
 
-CONFIG_FILE = "data/config.json"
+# Get absolute path to resource, works for dev and for PyInstaller
+
+def resource_path(relative_path):
+    """ Get absolute path to resource, works for dev and for PyInstaller """
+    base_path = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base_path, relative_path)
+
+CONFIG_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data/config.json")
 
 class DesktopWidget(QWidget):
     def __init__(self):
@@ -17,7 +25,7 @@ class DesktopWidget(QWidget):
         self.items_per_page = 3
         
         # Load Icon
-        self.app_icon = QIcon("ui/icon.png")
+        self.app_icon = QIcon(resource_path("icon.png"))
         self.setWindowIcon(self.app_icon)
         
         self.init_ui()
@@ -38,7 +46,7 @@ class DesktopWidget(QWidget):
         container.setGeometry(0, 0, 185, 120)
         
         # Load Stylesheet
-        with open("ui/styles.qss", "r") as f:
+        with open(resource_path("styles.qss"), "r") as f:
             self.setStyleSheet(f.read())
 
         # Layout on container

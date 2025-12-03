@@ -1,10 +1,17 @@
 import json
 import os
+import sys
 from datetime import datetime
 
 class EventManager:
-    def __init__(self, data_file="data/events.json"):
-        self.data_file = data_file
+    def __init__(self):
+        # Get the current working directory (where the exe is located)
+        if getattr(sys, 'frozen', False):
+            # Running as bundled exe
+            self.data_file = os.path.join(os.path.dirname(sys.executable), "data", "events.json")
+        else:
+            # Running as script
+            self.data_file = os.path.join("data", "events.json")
         self.events = []
         self.load_events()
 
