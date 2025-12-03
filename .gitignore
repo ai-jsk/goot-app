@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.dll
+
+# PyInstaller
+dist/
+build/
+*.spec
+*.log
+
+# Data
+*.json
+!data/config.json.example
+!data/events.json.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Virtual environments
+venv/
+env/
+*.env
+
+# Logs
+logs/
+*.log
+
+# Test coverage
+coverage/
+.pytest_cache/
+.coverage
+
+# Temporary files
+*.tmp
+*.temp
